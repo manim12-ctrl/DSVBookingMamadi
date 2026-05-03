@@ -1,0 +1,21 @@
+﻿@page
+@model CreateModel
+
+<div class="container mt-4">
+    <h1>Book mødelokale</h1>
+
+    <form method="post" class="mt-3">
+
+        <div class="mb-3">
+            <label>Lokale ID</label>
+            <input class="form-control" asp-for="Booking.RoomId" />
+        </div>
+
+        <div class="mb-3">
+            <label>Tid</label>
+            <input class="form-control" asp-for="Booking.TimeSlot" placeholder="10-12" />
+        </div>
+
+        <button class="btn btn-success">Gem booking</button>
+    </form>
+</div>

@@ -1,0 +1,57 @@
+﻿@page
+@inject DSVBooking.Services.BookingRepository repo
+
+<div class="container mt-4">
+
+    <h1 class="mb-4">Mødelokaler</h1>
+
+    <div class="row">
+        @foreach (var room in repo.Rooms)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">@room.Name</h5>
+                        <p>Kapacitet: @room.Capacity</p>
+                        <p>
+                            Projektor: @(room.HasProjector ? "Ja" : "Nej")
+                        </p>
+                        @{
+                            var isBooked = repo.Bookings.Any(b => b.RoomId == room.Id);
+                        }
+                        <p>Status: @(isBooked ? "Optaget" : "Ledig")</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <hr />
+
+    <h2>Bookinger</h2>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Lokale</th>
+                <th>Tid</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var b in repo.Bookings)
+            {
+                <tr>
+                    <td>@b.RoomId</td>
+                    <td>@b.TimeSlot</td>
+                    <td>
+                        <a class="btn btn-danger btn-sm" href="/Bookings/Delete?id=@b.Id">Slet</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a class="btn btn-primary mt-3" href="/Bookings/Create">+ Ny booking</a>
+
+</div>
